@@ -53,13 +53,6 @@ const variants: Variants = {
 export function Services({ children }: { children: React.ReactNode }) {
   const [active, setActive] = useState<keyof typeof allImages>('maternity');
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      paginate();
-    }, 1000 * 5);
-    return () => clearInterval(interval);
-  }, []);
-
   const paginate = useCallback(() => {
     setActive((prev) => {
       switch (prev) {
@@ -78,6 +71,13 @@ export function Services({ children }: { children: React.ReactNode }) {
       }
     });
   }, []);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      paginate();
+    }, 1000 * 5);
+    return () => clearInterval(interval);
+  }, [paginate]);
 
   return (
     <>

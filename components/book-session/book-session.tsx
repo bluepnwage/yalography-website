@@ -27,7 +27,13 @@ type Props = {
 export function BookSession({ buttonSize }: Props) {
   const { contact, details, validate } = useBookingSession();
   const [currentStep, setCurrentStep] = useState(1);
+  const shootTypeValue = details.state.shootType?.value;
   const [selectedFeatures, setFeatures] = useState<string[]>([]);
+  const [prevShootType, setPrevShootType] = useState(shootTypeValue);
+  if (shootTypeValue !== prevShootType) {
+    setPrevShootType(shootTypeValue);
+    setFeatures([]);
+  }
   const [isOpen, setIsOpen] = useState(false);
   const [ref, height] = useMeasure();
   const scrollAreaRef = useRef<HTMLDivElement>(null);
@@ -46,10 +52,6 @@ export function BookSession({ buttonSize }: Props) {
       toast.success(message);
     }
   });
-
-  useEffect(() => {
-    setFeatures([]);
-  }, [details.state.shootType?.value]);
 
   const prevStep = () => {
     if (currentStep === 1) return;

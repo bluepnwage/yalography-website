@@ -32,7 +32,7 @@ export function useAction<State>(action: ActionFunction<State>, options?: Partia
     if (state.status === "success" && formRef.current && options?.resetOnSuccess) {
       formRef.current.reset();
     }
-  }, [formRef.current, options?.resetOnSuccess, state.status, state.submitId]);
+  }, [options?.resetOnSuccess, state.status, state.submitId]);
 
   useEffect(() => {
     console.log("effect ran");

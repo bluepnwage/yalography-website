@@ -1,5 +1,3 @@
-export const runtime = "edge";
-
 export const POST = (req: Request) => {
   const headers = new Headers();
   headers.set("Content-Type", "application/json");
