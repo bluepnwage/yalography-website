@@ -118,7 +118,7 @@ export function BookingDialog(props: DialogProps) {
                   contentProps={{ className: "z-[9999]" }}
                   fullWidth
                   items={selectData}
-                  onValueChange={(value: Lowercase<ShootTypes>) => setShootType(value)}
+                  onValueChange={(value) => setShootType(value as Lowercase<ShootTypes>)}
                 />
               </div>
               <fieldset className="space-y-1 w-full">

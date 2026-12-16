@@ -18,16 +18,19 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "incremental": true,
-    "baseUrl": ".",
     "paths": {
+      "*": [
+        "./*"
+      ],
       "@/*": [
         "./*"
       ],
       "@aomdev/ui": [
-        "./node_modules/@aomdev/ui/dist/index.d.ts"
+        "./components/aomdev-ui/index.ts"
       ],
       "@aomdev/ui/src/*": [
-        "./node_modules/@aomdev/ui/dist/*"
+        "./components/aomdev-ui/styles/*",
+        "./components/aomdev-ui/styles/*/styles"
       ]
     },
     "plugins": [

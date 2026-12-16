@@ -7,12 +7,6 @@ const nextConfig = {
       { protocol: "https", hostname: "res.cloudinary.com" }
     ]
   },
-  modularizeImports: {
-    "@aomdev/ui": {
-      transform: "@aomdev/ui/src/{{ kebabCase member }}",
-      skipDefaultConversion: true
-    }
-  }
 };
 
 module.exports = nextConfig;

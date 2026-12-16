@@ -50,7 +50,7 @@ export function ScheduleTracker({ approved, pending }: PropTypes) {
           selected={date}
           onSelect={setDate}
           formatters={{
-            formatDay: d => {
+            formatDay: (d: Date) => {
               const t = formatDate(d);
               const styled =
                 allDates.approved[t] && allDates.pending[t]

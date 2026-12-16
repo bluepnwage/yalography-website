@@ -562,7 +562,7 @@ function DetailsStep({ details, onChange }: DetailsProps) {
           </Popover.Trigger>
           <Popover.Content className={cardStyles({ className: "z-[9999]" })}>
             <Calendar
-              onSelect={(value) =>
+              onSelect={(value: Date | undefined) =>
                 details.dispatch({
                   type: "change",
                   key: "date",

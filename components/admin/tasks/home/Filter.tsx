@@ -43,7 +43,7 @@ export function FilterBar({
             placeholder="Sort by..."
             fullWidth
             value={sortValue || ""}
-            onValueChange={(value: SortOptions) => onSortChange(value)}
+            onValueChange={(value) => onSortChange(value as SortOptions)}
             items={[
               { label: "Ascending", value: "asc" },
               { label: "Descending", value: "desc" },
@@ -57,7 +57,7 @@ export function FilterBar({
             placeholder="Filter by..."
             fullWidth
             value={filterValue || ""}
-            onValueChange={(value: FilterOptions) => onFilterChange(value)}
+            onValueChange={(value) => onFilterChange(value as FilterOptions)}
             items={[
               { label: "Completed", value: "completed" },
               { label: "In progress", value: "in-progress" },
