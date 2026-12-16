@@ -13,7 +13,10 @@ export function ProjectDialog(props: DialogProps) {
     const { toast } = await import("react-hot-toast");
     const id = toast.loading("Creating project");
     const data = await createProject(form);
-    if (data && data.error) return toast.error(data.message);
+    if (data && data.error) {
+      toast.error(data.message);
+      return;
+    }
     dispatch({ type: "dialog", payload: "" });
     toast.success("Project created", { id, duration: 5000 });
   };

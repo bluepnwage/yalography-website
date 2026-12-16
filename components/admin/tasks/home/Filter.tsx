@@ -1,4 +1,5 @@
 "use client";
+import type { ChangeEvent } from "react";
 import { FilterOptions, SortOptions } from "@/util/filterTasks";
 import { Select, TextInput } from "@aomdev/ui";
 import { IconSearch } from "@tabler/icons-react";
@@ -29,7 +30,7 @@ export function FilterBar({
         <div className="">
           <TextInput
             icon={<IconSearch size={16} />}
-            onChange={e => onSearchChange(e.currentTarget.value)}
+            onChange={(e: ChangeEvent<HTMLInputElement>) => onSearchChange(e.currentTarget.value)}
             value={searchValue}
             placeholder="Search"
             label=""

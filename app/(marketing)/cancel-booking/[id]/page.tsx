@@ -14,14 +14,15 @@ async function getBooking(id: string) {
   return booking;
 }
 
-export default async function Page({ params }: { params: { id: string } }) {
-  const booking = await getBooking(params.id);
+export default async function Page({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const booking = await getBooking(id);
   const deleteBooking = async (formData: FormData) => {
     "use server";
     const data = formData.get("confirm")?.toString();
-    const booking = await getBooking(params.id);
+    const booking = await getBooking(id);
     if (data?.toLowerCase() !== "confirm")
-      return redirect(`/cancel-booking/${params.id}?error=You must type confirm to proceed.`);
+      return redirect(`/cancel-booking/${id}?error=You must type confirm to proceed.`);
     await prisma.bookings.delete({ where: { id: booking.id } });
     await resend.emails.send({
       from: emailSender,

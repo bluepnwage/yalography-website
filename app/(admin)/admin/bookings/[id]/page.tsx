@@ -2,18 +2,16 @@ import { notFound } from "next/navigation";
 import { Booking } from "./booking";
 import { Order } from "./order";
 
-type Search = string | string[][] | Record<string, string> | URLSearchParams | undefined;
-
 export default async function BookingPage({
   params,
   searchParams
 }: {
-  params: { id: string };
-  searchParams: Search;
+  params: Promise<{ id: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const id = params.id;
-  const search = new URLSearchParams(searchParams);
+  const { id } = await params;
+  const query = await searchParams;
   if (!id) notFound();
-  const completed = search.get("completed");
+  const completed = Array.isArray(query.completed) ? query.completed[0] : query.completed;
   return <>{!completed ? <Booking id={id} /> : <Order id={id} />}</>;
 }

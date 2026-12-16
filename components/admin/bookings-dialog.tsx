@@ -53,7 +53,10 @@ export function BookingDialog(props: DialogProps) {
 
   const onSubmit = async (form: FormData) => {
     const { toast } = await import("react-hot-toast");
-    if (!date) return toast.error("Must provide a date");
+    if (!date) {
+      toast.error("Must provide a date");
+      return;
+    }
     await createBooking(form, date, selectedFeatures.join(","));
     toast.success("Booking created");
     dispatch({ type: "dialog", payload: "" });
@@ -149,8 +152,8 @@ export function BookingDialog(props: DialogProps) {
                           name="features"
                           value={value}
                           checked={checked}
-                          onCheckedChange={val => {
-                            onFeatureChange(value, val.valueOf() as boolean);
+                          onCheckedChange={(val: boolean | "indeterminate") => {
+                            onFeatureChange(value, Boolean(val));
                           }}
                         />
                       </>

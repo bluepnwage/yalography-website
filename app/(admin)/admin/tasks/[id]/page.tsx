@@ -9,7 +9,7 @@ import { Badge } from "@aomdev/ui";
 import type { SerializedSubTask, SerializedTask } from "@/lib/prisma";
 import { formatDate } from "@/util/formate-date";
 
-const KanbanBoard = dynamic(() => import("@/components/admin/tasks/kanban-board"), { ssr: false });
+const KanbanBoard = dynamic(() => import("@/components/admin/tasks/kanban-board"));
 
 const findTask = async (id: number): Promise<SerializedTask & { subTasks: SerializedSubTask[] }> => {
   const task = await prisma.tasks.findUnique({ where: { id }, include: { subTasks: true } });
@@ -24,8 +24,9 @@ const findTask = async (id: number): Promise<SerializedTask & { subTasks: Serial
   };
 };
 
-export default async function TaskListPage({ params }: { params: { id: string } }) {
-  const id = parseInt(params.id);
+export default async function TaskListPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id: rawId } = await params;
+  const id = parseInt(rawId);
   if (!id) notFound();
   const task = await findTask(id);
   const overdue = Date.parse(task.deadline) < Date.parse(new Date().toString());

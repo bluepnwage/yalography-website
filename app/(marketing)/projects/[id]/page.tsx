@@ -39,8 +39,9 @@ const findProject = cache(async (id: number) => {
   };
 });
 
-export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
-  const id = parseInt(params.id);
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id: rawId } = await params;
+  const id = parseInt(rawId);
   if (!id) notFound();
   const { project } = await findProject(id);
   if (!project) notFound();
@@ -53,8 +54,9 @@ export async function generateStaticParams() {
   return ids.map(id => ({ id: `${id.id}` }));
 }
 
-export default async function DynamicProjectPage({ params }: { params: { id: string } }) {
-  const id = parseInt(params?.id);
+export default async function DynamicProjectPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id: rawId } = await params;
+  const id = parseInt(rawId);
   if (!id) notFound();
   const { project, otherProjects } = await findProject(id);
   if (!project) notFound();

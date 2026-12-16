@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-export default async function middleware(req: NextRequest) {
+export async function proxy(req: NextRequest) {
   const notFound = new URL("/404", req.url);
   const token = req.cookies.get("fb-token");
 

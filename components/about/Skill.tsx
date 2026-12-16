@@ -1,4 +1,5 @@
 import { Card, ThemeIcon } from "@aomdev/ui";
+import type { JSX } from "react";
 
 type PropTypes = {
   label: string;

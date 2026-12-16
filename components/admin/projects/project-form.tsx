@@ -24,7 +24,7 @@ export function ProjectForm({ galleryImages, project }: PropTypes) {
   const [thumbnail, setThumbnail] = useState<File>();
   const [imageDialog, setImageDialog] = useState<"new" | "existing" | "">("");
   const [shootType, setShootType] = useState(project.type);
-  const timerId = useRef<NodeJS.Timer>();
+  const timerId = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [isPending, refresh] = useRouteRefresh();
   const [isLoading, toggle] = useToggle();
   const edited = useRef(false);

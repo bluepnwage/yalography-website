@@ -1,8 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  swcMinify: true,
-  images: { domains: ["firebasestorage.googleapis.com", "res.cloudinary.com"] },
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "firebasestorage.googleapis.com" },
+      { protocol: "https", hostname: "res.cloudinary.com" }
+    ]
+  },
   modularizeImports: {
     "@aomdev/ui": {
       transform: "@aomdev/ui/src/{{ kebabCase member }}",
