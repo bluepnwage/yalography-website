@@ -1,10 +1,10 @@
 import { formatNum } from "@/util/formatNum";
 import Link from "next/link";
 import { Table, Skeleton } from "@aomdev/ui";
-import { getOrders } from "@/lib/admin-data";
+import { getCompletedBookings } from "@/lib/admin-data";
 
 export async function OrdersTable() {
-  const orders = await getOrders();
+  const bookings = await getCompletedBookings();
   return (
     <>
       <Table style={{ flexGrow: 1 }} className="grow w-full">
@@ -17,19 +17,19 @@ export async function OrdersTable() {
           </Table.Row>
         </Table.Header>
         <Table.Body>
-          {orders.map(order => {
-            const amount = order.quote ? formatNum(order.quote / 100) : 0;
+          {bookings.map(booking => {
+            const amount = booking.quote ? formatNum(booking.quote / 100) : 0;
             return (
-              <Table.Row key={order.id}>
+              <Table.Row key={booking.id}>
                 <Table.Cell>
-                  {order.booking.firstName} {order.booking.lastName}
+                  {booking.firstName} {booking.lastName}
                 </Table.Cell>
-                <Table.Cell className="capitalize">{order.booking.type}</Table.Cell>
-                <Table.Cell>{order.booking.date}</Table.Cell>
+                <Table.Cell className="capitalize">{booking.type}</Table.Cell>
+                <Table.Cell>{booking.date}</Table.Cell>
                 <Table.Cell>${amount}</Table.Cell>
                 <Table.Cell>
                   <Link
-                    href={`/admin/bookings/${order.booking.id}?completed=true`}
+                    href={`/admin/bookings/${booking.id}?completed=true`}
                     className="text-yellow-600 dark:text-yellow-500"
                   >
                     View

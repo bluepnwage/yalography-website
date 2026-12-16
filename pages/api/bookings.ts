@@ -80,7 +80,11 @@ const handler: NextApiHandler<ApiResponse> = async (req, res) => {
       }
       case "PUT": {
         const { dates, ...jsonData } = json;
-        const promise = updateBooking(jsonData);
+        const updateData =
+          jsonData.status === "completed"
+            ? { ...jsonData, completedAt: new Date() }
+            : jsonData;
+        const promise = updateBooking(updateData);
         const [status, data] = await handlePromise(promise);
         if (status === "error") {
           logError({

@@ -2,33 +2,23 @@ import prisma from "@/lib/prisma";
 import { formatNum } from "@/util/formatNum";
 import { Card, Table, Title, Skeleton } from "@aomdev/ui";
 
-type PopularShoots = {
-  [type: string]: { count: number; total: number };
-};
-
 const popularTypes = async () => {
-  const test = await prisma.orders.findMany({ include: { booking: { select: { type: true } } } });
+  const groups = await prisma.bookings.groupBy({
+    by: ["type"],
+    where: { status: "completed" },
+    _count: true,
+    _sum: { quote: true }
+  });
 
-  const obj: PopularShoots = {};
-  for (let i = 0; i < test.length; i++) {
-    const currentType = test[i].booking.type;
-    if (obj[currentType]) {
-      obj[currentType].total += test[i].quote / 100;
-      obj[currentType].count++;
-    } else {
-      obj[currentType] = { count: 1, total: test[i].quote / 100 };
-    }
-  }
-  return Object.entries(obj)
-    .map(([key, value]) => {
-      return {
-        type: key,
-        value
-      };
-    })
-    .sort((a, b) => {
-      return b.value.count - a.value.count;
-    });
+  return groups
+    .map(group => ({
+      type: group.type,
+      value: {
+        count: group._count,
+        total: (group._sum.quote ?? 0) / 100
+      }
+    }))
+    .sort((a, b) => b.value.count - a.value.count);
 };
 
 export async function PoplularShoots() {

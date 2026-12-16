@@ -1,5 +1,6 @@
 import { PrismaClient } from '@prisma/client';
-import type { Bookings, Orders } from '@prisma/client';
+import type { Bookings } from '@prisma/client';
+import { formatDate } from '@/util/formate-date';
 
 declare global {
   var prisma: PrismaClient | undefined;
@@ -11,5 +12,15 @@ if (process.env.NODE_ENV === 'development') global.prisma = prisma;
 
 export default prisma;
 
-export type SerializedBooking = Omit<Bookings, 'date'> & { date: string };
-export type SerializedOrder = Omit<Orders, 'createdAt'> & { createdAt: string };
+export type SerializedBooking = Omit<Bookings, 'date' | 'completedAt'> & {
+  date: string;
+  completedAt: string | null;
+};
+
+export function serializeBooking(booking: Bookings): SerializedBooking {
+  return {
+    ...booking,
+    date: formatDate(booking.date),
+    completedAt: booking.completedAt ? formatDate(booking.completedAt) : null,
+  };
+}

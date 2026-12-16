@@ -2,6 +2,21 @@ import prisma from "@/lib/prisma";
 import { BarChartExample } from "./popular-months";
 import { Skeleton } from "@aomdev/ui";
 
+const MONTH_NAMES = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December"
+] as const;
+
 function createMonth(month: string) {
   return {
     month,
@@ -12,68 +27,66 @@ function createMonth(month: string) {
   };
 }
 
-const groupMonths = async () => {
-  const months = await prisma.orders.groupBy({
-    by: ["month"],
-    _count: true,
-    _max: { quote: true },
-    _avg: { quote: true },
-    _sum: { quote: true }
-  });
+type MonthBucket = ReturnType<typeof createMonth>;
 
-  const month: Record<
-    string,
-    Partial<{
-      month: string;
-      max: number;
-      sum: number;
-      avg: number;
-      count: number;
-    }>
-  > = {
-    january: createMonth("January"),
-    february: createMonth("February"),
-    march: createMonth("March"),
-    april: createMonth("April"),
-    may: createMonth("May"),
-    june: createMonth("June"),
-    july: createMonth("July"),
-    august: createMonth("August"),
-    september: createMonth("September"),
-    october: createMonth("October"),
-    november: createMonth("November"),
-    december: createMonth("December")
-  };
-  for (const data of months) {
-    const currentMonth = data.month.toLowerCase() as keyof typeof month;
-    month[currentMonth] = {
-      month: data.month,
-      max: Math.round(data._max.quote ? data._max.quote / 100 : 0),
-      sum: Math.round(data._sum.quote ? data._sum.quote / 100 : 0),
-      avg: Math.round(data._avg.quote ? data._avg.quote / 100 : 0),
-      count: data._count
-    };
-  }
-  return Object.values(month).map(value => {
-    return value;
+async function getCompletedRevenueRows() {
+  return prisma.bookings.findMany({
+    where: { status: "completed", quote: { not: null } },
+    select: { date: true, quote: true }
   });
+}
+
+const groupMonths = async () => {
+  const rows = await getCompletedRevenueRows();
+
+  const month: Record<string, MonthBucket> = Object.fromEntries(
+    MONTH_NAMES.map(name => [name.toLowerCase(), createMonth(name)])
+  );
+
+  for (const row of rows) {
+    const quoteCents = row.quote ?? 0;
+    const dollars = quoteCents / 100;
+    const key = MONTH_NAMES[row.date.getMonth()].toLowerCase();
+    const bucket = month[key];
+    bucket.count += 1;
+    bucket.sum = Math.round(bucket.sum + dollars);
+    bucket.max = Math.round(Math.max(bucket.max, dollars));
+  }
+
+  for (const bucket of Object.values(month)) {
+    if (bucket.count > 0) {
+      bucket.avg = Math.round(bucket.sum / bucket.count);
+    }
+  }
+
+  return Object.values(month);
 };
 
 const groupYears = async () => {
-  const data = await prisma.orders.groupBy({
-    by: ["year"],
-    _count: true,
-    _max: { quote: true },
-    _avg: { quote: true },
-    _sum: { quote: true }
-  });
+  const rows = await getCompletedRevenueRows();
 
-  return data.map(stat => ({
+  const yearMap = new Map<
+    number,
+    { year: number; count: number; sum: number; max: number; avg: number }
+  >();
+
+  for (const row of rows) {
+    const quoteCents = row.quote ?? 0;
+    const dollars = quoteCents / 100;
+    const year = row.date.getFullYear();
+    const existing = yearMap.get(year) ?? { year, count: 0, sum: 0, max: 0, avg: 0 };
+    existing.count += 1;
+    existing.sum = Math.round(existing.sum + dollars);
+    existing.max = Math.round(Math.max(existing.max, dollars));
+    yearMap.set(year, existing);
+  }
+
+  return Array.from(yearMap.values()).map(stat => ({
     year: stat.year,
-    avg: Math.round(stat._avg.quote ? stat._avg.quote / 100 : 0),
-    max: Math.round(stat._max.quote ? stat._max.quote / 100 : 0),
-    sum: Math.round(stat._sum.quote ? stat._sum.quote / 100 : 0),
-    count: stat._count
+    count: stat.count,
+    sum: stat.sum,
+    max: stat.max,
+    avg: stat.count > 0 ? Math.round(stat.sum / stat.count) : 0
   }));
 };
 

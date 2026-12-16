@@ -1,24 +1,23 @@
 import { cache } from "react";
 import prisma from "./prisma";
-import { formatDate } from "@/util/formate-date";
+import { serializeBooking } from "./prisma";
 
 export const getBookings = cache(async () => {
   const bookings = await prisma.bookings.findMany({
     where: { OR: [{ status: "approved" }, { status: "pending" }] }
   });
-  return bookings.map(booking => ({ ...booking, date: formatDate(booking.date) }));
+  return bookings.map(serializeBooking);
 });
 
-export const getOrders = cache(async () => {
-  const orders = await prisma.orders.findMany({ include: { booking: true } });
-  return orders.map(order => ({
-    ...order,
-    createdAt: formatDate(order.createdAt),
-    booking: { ...order.booking, date: formatDate(order.booking.date) }
-  }));
+export const getCompletedBookings = cache(async () => {
+  const bookings = await prisma.bookings.findMany({
+    where: { status: "completed" },
+    orderBy: { completedAt: "desc" }
+  });
+  return bookings.map(serializeBooking);
 });
 
 export const getRescheduled = async () => {
   const bookings = await prisma.bookings.findMany({ where: { status: "rescheduled" } });
-  return bookings.map(booking => ({ ...booking, date: formatDate(booking.date) }));
+  return bookings.map(serializeBooking);
 };

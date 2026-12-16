@@ -6,14 +6,13 @@ import { IconChevronRight, IconHome } from "@tabler/icons-react";
 import { Badge } from "@aomdev/ui";
 import { formatNum } from "@/util/formatNum";
 
-const getOrder = async (id: string) => {
-  const order = await prisma.orders.findUnique({ where: { id }, include: { booking: true } });
+const getCompletedBooking = async (id: string) => {
+  const booking = await prisma.bookings.findUnique({ where: { id } });
 
-  if (!order) notFound();
+  if (!booking || booking.status !== "completed") notFound();
   return {
-    ...order,
-    createdAt: formatDate(order.createdAt),
-    booking: { ...order.booking, date: formatDate(order.booking.date) }
+    ...booking,
+    date: formatDate(booking.date)
   };
 };
 
@@ -22,7 +21,8 @@ type PropTypes = {
 };
 
 export async function Order({ id }: PropTypes) {
-  const order = await getOrder(id);
+  const booking = await getCompletedBooking(id);
+  const quote = booking.quote ?? 0;
   return (
     <div className="flex gap-5">
       <div className="basis-4/5">
@@ -36,13 +36,13 @@ export async function Order({ id }: PropTypes) {
               Bookings
             </Link>
             <IconChevronRight size={14} className="dark:text-gray-200" />
-            <span>{order.booking.id}</span>
+            <span>{booking.id}</span>
           </div>
         </div>
         <section className=" mt-10">
           <header className="col-span-full ">
             <h1 className="font-semibold text-gray-900 dark:text-gray-50 text-4xl capitalize">
-              {order.booking.type}
+              {booking.type}
             </h1>
           </header>
           <div className="my-10">
@@ -51,24 +51,24 @@ export async function Order({ id }: PropTypes) {
             </h2>
             <div className="flex flex-col gap-2">
               <p>
-                {order.booking.firstName} {order.booking.lastName}
+                {booking.firstName} {booking.lastName}
               </p>
-              <p>{order.booking.phone}</p>
-              <p>{order.booking.email}</p>
+              <p>{booking.phone}</p>
+              <p>{booking.email}</p>
             </div>
           </div>
           <div className="mb-10">
             <h2 className="mb-6 font semibold text-gray-900 dark:text-gray-50 text-2xl">Comments</h2>
-            <p>{order.booking.description}</p>
+            <p>{booking.description}</p>
           </div>
         </section>
       </div>
       <Sidebar
-        quote={order.quote}
-        date={order.booking.date}
-        environment={order.booking.environment}
-        features={order.booking.features?.split(",") || []}
-        status={order.booking.status || ""}
+        quote={quote}
+        date={booking.date}
+        environment={booking.environment}
+        features={booking.features?.split(",") || []}
+        status={booking.status || ""}
       />
     </div>
   );
@@ -117,12 +117,6 @@ function Sidebar({ date, environment, features, status, quote }: SidebarProps) {
       </ul>
     </div>
   );
-}
-
-function relativeTime(date: string) {
-  const formatter = new Intl.RelativeTimeFormat("en-US", { style: "long" });
-  const days = Date.parse(date) - Date.now();
-  return formatter.format(Math.round(days / 1000 / 60 / 60 / 24), "days");
 }
 
 function getStatusColor(status: string) {

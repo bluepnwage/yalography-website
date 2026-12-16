@@ -92,14 +92,15 @@ export function BookingButtons({ id, status, date }: PropTypes) {
     const { toast } = await import("react-toastify");
 
     try {
+      const amount = Math.round(parseFloat(formData as string) * 100);
       const res = await fetch("/api/bookings", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: id, status: "completed" })
+        body: JSON.stringify({ id, status: "completed", quote: amount })
       });
       const json = await res.json();
       if (res.ok) {
-        await createOrder(parseFloat(formData as string) * 100, id);
+        dispatch({ type: "dialog", payload: "" });
         refresh();
         router.push("/admin/bookings");
         toast.success("Bookings marked as completed.");
@@ -112,26 +113,6 @@ export function BookingButtons({ id, status, date }: PropTypes) {
       }
     } finally {
       toggle.off();
-    }
-  };
-
-  //This function is called to create in order in the database after marking a
-  //booking as complete
-  const createOrder = async (amount: number, bookingId: string) => {
-    const { default: dayjs } = await import("dayjs");
-    //Get and format the month and year for db
-    const year = dayjs().year();
-    const month = dayjs(date).format("MMMM");
-
-    const res = await fetch("/api/orders", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ year, month, bookingId, quote: amount })
-    });
-    if (res.ok) {
-      dispatch({ type: "dialog", payload: "" });
-    } else {
-      throw new Error("Something happened");
     }
   };
 

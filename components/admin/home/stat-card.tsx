@@ -1,30 +1,29 @@
 "use client";
 import { Select, Title } from "@aomdev/ui";
 import { useState } from "react";
-import { SerializedBooking, SerializedOrder } from "@/lib/prisma";
+import { SerializedBooking } from "@/lib/prisma";
 import { Badge } from "@aomdev/ui";
 
-type CompletedOrders = SerializedOrder & { booking: SerializedBooking };
-
 type PropTypes = {
-  orders: CompletedOrders[];
-  lastYearOrders: CompletedOrders[];
-  lastMonthOrders: CompletedOrders[];
-  thisYearOrders: CompletedOrders[];
-  thisMonthOrders: CompletedOrders[];
+  bookings: SerializedBooking[];
+  lastYearBookings: SerializedBooking[];
+  lastMonthBookings: SerializedBooking[];
+  thisYearBookings: SerializedBooking[];
+  thisMonthBookings: SerializedBooking[];
 };
 
 export function StatCard({
-  orders,
-  lastMonthOrders,
-  lastYearOrders,
-  thisMonthOrders,
-  thisYearOrders
+  bookings: allBookings,
+  lastMonthBookings,
+  lastYearBookings,
+  thisMonthBookings,
+  thisYearBookings
 }: PropTypes) {
   const [period, setPeriod] = useState("all time");
 
-  const bookings = period === "monthly" ? thisMonthOrders : period === "yearly" ? thisYearOrders : orders;
-  const lastPeriod = period === "monthly" ? lastMonthOrders : period === "yearly" ? lastYearOrders : [];
+  const bookings =
+    period === "monthly" ? thisMonthBookings : period === "yearly" ? thisYearBookings : allBookings;
+  const lastPeriod = period === "monthly" ? lastMonthBookings : period === "yearly" ? lastYearBookings : [];
 
   const revenue = bookings.reduce((a, c) => a + (c.quote || 0), 0) / 100;
   const lastRevenue = lastPeriod.reduce((a, c) => a + (c.quote || 0), 0) / 100;
@@ -35,7 +34,7 @@ export function StatCard({
   const lastOutside = [];
 
   for (const booking of bookings) {
-    if (booking.booking.environment) {
+    if (booking.environment) {
       inside.push(booking);
     } else {
       outside.push(booking);
@@ -43,7 +42,7 @@ export function StatCard({
   }
 
   for (const booking of lastPeriod) {
-    if (booking.booking.environment) {
+    if (booking.environment) {
       lastInside.push(booking);
     } else {
       lastOutside.push(booking);

@@ -22,20 +22,12 @@ model Bookings {
   description String?         @db.Text
   status      BookingsStatus? @default(pending)
   features    String?         @db.Text
-  orders      Orders?
+  quote       Int?
+  completedAt DateTime?
 
   @@index([status])
+  @@index([completedAt])
   @@map("bookings")
-}
-
-model Orders {
-  id        String   @id @default(uuid())
-  createdAt DateTime @default(now())
-  quote     Int
-  bookingId String   @unique
-  month     String
-  year      Int
-  booking   Bookings @relation(fields: [bookingId], references: [id])
 }
 
 enum BookingsStatus {

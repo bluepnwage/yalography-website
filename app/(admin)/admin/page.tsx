@@ -5,7 +5,7 @@ import Link from "next/link";
 import { cardStyles } from "@aomdev/ui/src/card/styles";
 import { StatCardContainer, StatCardLoading } from "@/components/admin/home/stat-card-container";
 import { Suspense } from "react";
-import { getBookings, getOrders } from "@/lib/admin-data";
+import { getBookings, getCompletedBookings } from "@/lib/admin-data";
 import { BarChartLoading, PopularMonthsContainer } from "@/components/admin/home/popular-months-container";
 import { PoplularShoots, PopularShootsLoading } from "@/components/admin/home/popular-shoots";
 export const dynamic = "force-dynamic";
@@ -145,7 +145,7 @@ function UpcomingBookingsLoading() {
 }
 
 async function RecentOrders() {
-  const orders = await getOrders();
+  const bookings = await getCompletedBookings();
   return (
     <Table className="w-full">
       <Table.Header>
@@ -157,13 +157,13 @@ async function RecentOrders() {
         </Table.Row>
       </Table.Header>
       <Table.Body>
-        {orders.slice(0, 9).map(order => {
+        {bookings.slice(0, 9).map(booking => {
           return (
-            <Table.Row key={order.id}>
-              <Table.Cell>Order #{order.booking.id}</Table.Cell>
-              <Table.Cell>{order.createdAt}</Table.Cell>
-              <Table.Cell className="capitalize">{order.booking.type}</Table.Cell>
-              <Table.Cell>{formatCurrency(order.quote)}</Table.Cell>
+            <Table.Row key={booking.id}>
+              <Table.Cell>Order #{booking.id}</Table.Cell>
+              <Table.Cell>{booking.completedAt}</Table.Cell>
+              <Table.Cell className="capitalize">{booking.type}</Table.Cell>
+              <Table.Cell>{formatCurrency(booking.quote ?? 0)}</Table.Cell>
             </Table.Row>
           );
         })}
