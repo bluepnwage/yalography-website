@@ -1,3 +1,7 @@
+## Package manager
+
+This repo uses **pnpm** only. Use pnpm for installs, scripts, and dependency changes (`pnpm install`, `pnpm run dev`, `pnpm add`, `pnpm exec`, etc.). Do not use npm, yarn, or bun.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

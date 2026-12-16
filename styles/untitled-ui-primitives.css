@@ -1,0 +1,59 @@
+/**
+ * Untitled UI PRO STYLES v8 primitives.
+ * Gray / status ramps from the kit; brand ramp is Yalography red (not kit purple).
+ */
+
+:root {
+  --font-untitled: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --radius: 0.5rem;
+
+  /* Gray */
+  --uu-gray-25: oklch(0.991 0.001 286.376);
+  --uu-gray-50: oklch(0.985 0.002 247.839);
+  --uu-gray-100: oklch(0.966 0.005 258.325);
+  --uu-gray-200: oklch(0.943 0.006 264.532);
+  --uu-gray-300: oklch(0.872 0.012 259.823);
+  --uu-gray-400: oklch(0.71 0.027 261.123);
+  --uu-gray-500: oklch(0.544 0.035 265.114);
+  --uu-gray-600: oklch(0.442 0.035 257.787);
+  --uu-gray-700: oklch(0.369 0.038 260.5);
+  --uu-gray-800: oklch(0.249 0.03 256.862);
+  --uu-gray-900: oklch(0.21 0.034 263.436);
+  --uu-gray-950: oklch(0.179 0.026 266.473);
+
+  /* Brand (Yalography red) */
+  --uu-brand-50: oklch(0.951 0.025 29.928);
+  --uu-brand-100: oklch(0.859 0.069 25.239);
+  --uu-brand-200: oklch(0.762 0.115 24.026);
+  --uu-brand-300: oklch(0.674 0.166 24.7);
+  --uu-brand-400: oklch(0.603 0.211 26.292);
+  --uu-brand-500: oklch(0.544 0.2 29.499);
+  --uu-brand-600: oklch(0.46 0.161 31.239);
+  --uu-brand-700: oklch(0.368 0.12 33.627);
+  --uu-brand-800: oklch(0.273 0.08 38.136);
+  --uu-brand-900: oklch(0.174 0.043 55.04);
+
+  /* Error / success / warning */
+  --uu-error-50: oklch(0.972 0.012 23.703);
+  --uu-error-100: oklch(0.939 0.029 22.954);
+  --uu-error-600: oklch(0.576 0.209 29.482);
+  --uu-success-50: oklch(0.979 0.022 160.244);
+  --uu-success-600: oklch(0.586 0.143 155.154);
+  --uu-warning-50: oklch(0.985 0.02 91.579);
+  --uu-warning-600: oklch(0.646 0.17 50.203);
+
+  /* Figma input chrome (hex — pixel-matched) */
+  --uu-figma-neutral-300: #d4d4d4;
+  --uu-figma-neutral-400: #a3a3a3;
+  --uu-figma-neutral-500: #737373;
+  --uu-figma-neutral-600: #525252;
+  --uu-figma-neutral-700: #404040;
+  --uu-figma-neutral-800: #262626;
+  --uu-figma-neutral-900: #171717;
+  --uu-figma-brand-500: #ca271b;
+  --uu-figma-brand-600: #9e2413;
+
+  --uu-shadow-xs: 0 1px 2px 0 rgb(16 24 40 / 0.05);
+  --uu-shadow-xs-skeuomorphic:
+    0 1px 2px 0 rgb(16 24 40 / 0.06), 0 -2px 0 0 rgb(16 24 40 / 0.08) inset;
+}
