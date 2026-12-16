@@ -1,24 +1,34 @@
 "use client";
 import { Button, TextInput } from "@aomdev/ui";
+import { authClient } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
-import type { FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 
 export function SignInForm() {
   const router = useRouter();
+  const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
 
   const onSignIn = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const email = new FormData(e.currentTarget).get("email") as string;
-    const password = new FormData(e.currentTarget).get("password") as string;
-    const { signIn } = await import("@/lib/firebase/auth");
-    const { user } = await signIn(email, password);
-    const token = await user.getIdToken();
-    await fetch("/api/admin", {
-      headers: { Authorization: `Bearer ${token}` },
-      method: "POST"
+    setError(null);
+    setPending(true);
+    const form = new FormData(e.currentTarget);
+    const email = form.get("email") as string;
+    const password = form.get("password") as string;
+    const { error } = await authClient.signIn.email({
+      email,
+      password
     });
+    setPending(false);
+    if (error) {
+      setError(error.message ?? "Could not sign in");
+      return;
+    }
     router.push("/");
+    router.refresh();
   };
+
   return (
     <>
       <h1 className="font-bold text-4xl text-center mb-10 font-heading">Sign in to your account</h1>
@@ -40,7 +50,8 @@ export function SignInForm() {
           placeholder="Your password"
           required
         />
-        <Button type="submit" fullWidth>
+        {error ? <p className="text-error-600 dark:text-error-500 text-sm">{error}</p> : null}
+        <Button type="submit" fullWidth loading={pending}>
           Sign in
         </Button>
       </form>

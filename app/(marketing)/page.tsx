@@ -35,6 +35,7 @@ export default function HomePage() {
           src={banner}
           alt=""
           fill
+          sizes="100vw"
           className="object-cover"
         />
       </div>
@@ -138,77 +139,56 @@ export default function HomePage() {
                 Check out some of our works
               </Title>
             </header>
-            <Link
-              href={"/projects"}
-              className={buttonStyles({})}
-            >
-              View all projects
-            </Link>
           </div>
           <div
             style={{ gridTemplateRows: "repeat(3, 400px)" }}
             className="grid grid-cols-6 lg:grid-cols-12 gap-4 container mx-auto w-11/12 "
           >
-            <Link
-              aria-label="View projects"
-              href={`/projects`}
-              className="col-span-full lg:col-span-8 rounded-md   relative group overflow-hidden"
-            >
+            <div className="col-span-full lg:col-span-8 rounded-md relative overflow-hidden">
               <BlurImage
                 src={"/projects/adm-thumbnail.jpg"}
                 alt=""
                 fill
-                className=" object-cover group-hover:scale-105 duration-700 ease-out"
+                sizes="(max-width: 1024px) 100vw, 66vw"
+                className="object-cover"
               />
-            </Link>
-            <Link
-              aria-label="View projects"
-              href={"/projects"}
-              className="col-span-full hidden lg:block lg:col-span-4 row-span-2 rounded-md relative group overflow-hidden"
-            >
+            </div>
+            <div className="col-span-full hidden lg:block lg:col-span-4 row-span-2 rounded-md relative overflow-hidden">
               <BlurImage
                 src={"/projects/fashion-thumbnail.jpg"}
                 alt=""
                 fill
-                className="object-cover group-hover:scale-105 duration-700 ease-out"
+                sizes="(max-width: 1024px) 100vw, 33vw"
+                className="object-cover"
               />
-            </Link>
-            <Link
-              aria-label="View projects"
-              href={"/projects"}
-              className="col-span-full hidden lg:block lg:col-span-4 row-span-2 rounded-md relative group overflow-hidden"
-            >
+            </div>
+            <div className="col-span-full hidden lg:block lg:col-span-4 row-span-2 rounded-md relative overflow-hidden">
               <BlurImage
                 src={"/projects/gastro-thumbnail.jpg"}
                 alt=""
                 fill
-                className="group-hover:scale-105 duration-700 ease-out"
+                sizes="(max-width: 1024px) 100vw, 33vw"
+                className="object-cover"
               />
-            </Link>
-            <Link
-              aria-label="View projects"
-              href={"/projects"}
-              className="col-span-full lg:col-span-4 rounded-md relative  group overflow-hidden"
-            >
+            </div>
+            <div className="col-span-full lg:col-span-4 rounded-md relative overflow-hidden">
               <BlurImage
                 src={"/projects/beacon-hill-thumbnail.jpg"}
                 alt=""
                 fill
-                className="group-hover:scale-105 duration-700 ease-out"
+                sizes="(max-width: 1024px) 100vw, 33vw"
+                className="object-cover"
               />
-            </Link>
-            <Link
-              aria-label="View projects"
-              href={"/projects"}
-              className="col-span-full lg:col-span-8 rounded-md  relative group overflow-hidden"
-            >
+            </div>
+            <div className="col-span-full lg:col-span-8 rounded-md relative overflow-hidden">
               <BlurImage
                 src={"/projects/class-boutique-thumbnail.jpg"}
                 alt=""
                 fill
-                className="object-cover  [object-position:0%15%] group-hover:scale-105 duration-700 ease-out"
+                sizes="(max-width: 1024px) 100vw, 66vw"
+                className="object-cover [object-position:0%_15%]"
               />
-            </Link>
+            </div>
           </div>
         </Suspense>
       </Section>

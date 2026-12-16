@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
+import { getSessionCookie } from "better-auth/cookies";
 
 export async function proxy(req: NextRequest) {
   const notFound = new URL("/404", req.url);
-  const token = req.cookies.get("fb-token");
+  const sessionCookie = getSessionCookie(req);
 
-  if (!token) {
+  if (!sessionCookie) {
     return NextResponse.rewrite(notFound);
   }
 

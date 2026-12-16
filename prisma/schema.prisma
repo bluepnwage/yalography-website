@@ -22,70 +22,10 @@ model Bookings {
   description String?         @db.Text
   status      BookingsStatus? @default(pending)
   features    String?         @db.Text
-  tasks       Tasks[]
   orders      Orders?
 
   @@index([status])
   @@map("bookings")
-}
-
-model Projects {
-  id                Int         @id @default(autoincrement())
-  title             String?     @default("")
-  description       String?     @db.Text
-  thumbnail         String?     @default("")
-  createdAt         DateTime    @default(now())
-  testimonial       String?     @db.Text
-  companyName       String?     @default("")
-  customerName      String?     @default("")
-  published         Boolean     @default(false)
-  name              String      @unique
-  type              String?     @default("")
-  pinned            Boolean     @default(false)
-  images            Resources[]
-  thumbnailPublicId String?     @default("")
-  thumbnailType     String?     @default("")
-
-  @@map("projects")
-}
-
-model Resources {
-  id           Int       @id @default(autoincrement())
-  width        Int
-  height       Int
-  url          String
-  alt          String?   @db.Text
-  published    Boolean   @default(false)
-  projectId    Int?
-  folderId     Int?
-  name         String
-  size         Int
-  type         String
-  publicId     String
-  project      Projects? @relation(fields: [projectId], references: [id])
-  resourceType String
-
-  @@index([projectId])
-  @@index([folderId])
-  @@map("resources")
-}
-
-model Tasks {
-  id          Int          @id @default(autoincrement())
-  name        String
-  deadline    DateTime?
-  description String?      @db.Text
-  createdAt   DateTime     @default(now())
-  updatedAt   DateTime     @default(now()) @updatedAt
-  status      Boolean      @default(false)
-  priority    TaskPriority @default(medium)
-  bookingId   String?
-  pinned      Boolean      @default(false)
-  subTasks    SubTasks[]
-  booking     Bookings?    @relation(fields: [bookingId], references: [id])
-
-  @@index([bookingId])
-  @@map("tasks")
 }
 
 model Orders {
@@ -98,20 +38,6 @@ model Orders {
   booking   Bookings @relation(fields: [bookingId], references: [id])
 }
 
-model SubTasks {
-  id          Int                @id @default(autoincrement())
-  name        String
-  createdAt   DateTime           @default(now())
-  taskId      Int
-  priority    sub_tasks_priority @default(low)
-  status      sub_tasks_status   @default(todo)
-  description String?            @db.Text
-  task        Tasks              @relation(fields: [taskId], references: [id], onDelete: Cascade)
-
-  @@index([taskId])
-  @@map("sub_tasks")
-}
-
 enum BookingsStatus {
   completed
   pending
@@ -119,20 +45,65 @@ enum BookingsStatus {
   rescheduled
 }
 
-enum TaskPriority {
-  low
-  medium
-  high
+model User {
+  id            String    @id
+  name          String
+  email         String
+  emailVerified Boolean
+  image         String?
+  createdAt     DateTime
+  updatedAt     DateTime
+  sessions      Session[]
+  accounts      Account[]
+
+  @@unique([email])
+  @@map("user")
 }
 
-enum sub_tasks_priority {
-  low
-  medium
-  high
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String
+  createdAt DateTime
+  updatedAt DateTime
+  ipAddress String?
+  userAgent String?  @db.Text
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([token])
+  @@index([userId])
+  @@map("session")
 }
 
-enum sub_tasks_status {
-  todo
-  inprogress
-  completed
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?   @db.Text
+  refreshToken          String?   @db.Text
+  idToken               String?   @db.Text
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?   @db.Text
+  createdAt             DateTime
+  updatedAt             DateTime
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String    @id
+  identifier String
+  value      String    @db.Text
+  expiresAt  DateTime
+  createdAt  DateTime?
+  updatedAt  DateTime?
+
+  @@index([identifier])
+  @@map("verification")
 }

@@ -1,11 +1,5 @@
 import { NavLink } from "./NavLink";
-import {
-  IconHome,
-  IconPhoto,
-  IconListCheck,
-  IconClipboardData,
-  IconLayoutBottombar
-} from "@tabler/icons-react";
+import { IconHome, IconClipboardData } from "@tabler/icons-react";
 
 import { SignOut } from "./SignOut";
 import Image from "next/image";
@@ -25,21 +19,6 @@ const links = [
     href: "/admin/bookings",
     label: "Bookings",
     Icon: <IconClipboardData size={16} />
-  },
-  {
-    href: "/admin/gallery",
-    label: "Gallery",
-    Icon: <IconPhoto size={16} />
-  },
-  {
-    href: "/admin/tasks",
-    label: "Tasks",
-    Icon: <IconListCheck size={16} />
-  },
-  {
-    href: "/admin/projects",
-    label: "Projects",
-    Icon: <IconLayoutBottombar size={16} />
   }
 ];
 

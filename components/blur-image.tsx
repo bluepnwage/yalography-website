@@ -9,7 +9,7 @@ export function BlurImage(props: ImageProps) {
   return (
     <Image
       {...props}
-      onLoadingComplete={() => setComplete(true)}
+      onLoad={() => setComplete(true)}
       className={cx(
         props.className,
         !isComplete ? "blur-lg grayscale" : "grayscale-0 blur-0",

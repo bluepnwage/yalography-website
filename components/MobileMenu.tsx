@@ -66,14 +66,6 @@ export function MobileMenu() {
                     About
                   </Link>
                 </li>
-                <li>
-                  <Link
-                    className="text-yellow-600 dark:text-yellow-500"
-                    href={"/gallery"}
-                  >
-                    Gallery
-                  </Link>
-                </li>
               </ul>
             </div>
           </motion.div>

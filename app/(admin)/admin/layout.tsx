@@ -1,7 +1,7 @@
-import { verifyToken } from "@/lib/firebase/admin/auth";
+import { requireSession } from "@/lib/auth-session";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
-  await verifyToken();
+  await requireSession();
 
   return <>{children}</>;
 }

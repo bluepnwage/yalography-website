@@ -14,8 +14,7 @@ interface NavLinkProps {
 
 const navLinks: NavLinkProps[] = [
   { href: "/", text: "Home" },
-  { text: "About", href: "/about" },
-  { text: "Gallery", href: "/gallery" }
+  { text: "About", href: "/about" }
 ];
 
 export function Header() {

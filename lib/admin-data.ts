@@ -9,21 +9,6 @@ export const getBookings = cache(async () => {
   return bookings.map(booking => ({ ...booking, date: formatDate(booking.date) }));
 });
 
-export const getTasks = cache(async () => {
-  const tasks = await prisma.tasks.findMany({ where: { status: false } });
-  return tasks.map(task => ({
-    ...task,
-    createdAt: formatDate(task.createdAt),
-    updatedAt: formatDate(task.updatedAt),
-    deadline: task.deadline ? formatDate(task.deadline) : ""
-  }));
-});
-
-export const getProjects = cache(async () => {
-  const projects = await prisma.projects.findMany();
-  return projects.map(project => ({ ...project, createdAt: formatDate(project.createdAt) }));
-});
-
 export const getOrders = cache(async () => {
   const orders = await prisma.orders.findMany({ include: { booking: true } });
   return orders.map(order => ({

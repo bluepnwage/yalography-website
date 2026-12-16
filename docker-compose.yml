@@ -1,0 +1,34 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: yalography-mysql
+    # Match hosted MySQL (PlanetScale) so existing Prisma migrations apply on a fresh DB.
+    command: --lower-case-table-names=1
+    restart: unless-stopped
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: yalography_app
+      MYSQL_USER: yalography
+      MYSQL_PASSWORD: yalography
+    volumes:
+      - yalography_mysql_data:/var/lib/mysql
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "mysqladmin",
+          "ping",
+          "-h",
+          "localhost",
+          "-uroot",
+          "-proot",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+volumes:
+  yalography_mysql_data:

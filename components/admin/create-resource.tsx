@@ -4,7 +4,7 @@ import { useCommand } from "./command-provider";
 import { IconPlus } from "@tabler/icons-react";
 
 type PropTypes = {
-  payload: "project" | "bookings" | "task" | "photo";
+  payload: "bookings";
   children: React.ReactNode;
 };
 

@@ -8,9 +8,6 @@ import { Suspense } from "react";
 import { getBookings, getOrders } from "@/lib/admin-data";
 import { BarChartLoading, PopularMonthsContainer } from "@/components/admin/home/popular-months-container";
 import { PoplularShoots, PopularShootsLoading } from "@/components/admin/home/popular-shoots";
-import { PendingProjects, PendingProjectsLoading } from "@/components/admin/home/pending-projects";
-import { PendingTasks, PendingTasksLoading } from "@/components/admin/home/pending-tasks";
-
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
@@ -58,15 +55,9 @@ export default function AdminPage() {
           <PopularMonthsContainer />
         </Suspense>
       </div>
-      <div className="grid grid-cols-3 gap-4 mb-20">
+      <div className="mb-20">
         <Suspense fallback={<PopularShootsLoading />}>
           <PoplularShoots />
-        </Suspense>
-        <Suspense fallback={<PendingProjectsLoading />}>
-          <PendingProjects />
-        </Suspense>
-        <Suspense fallback={<PendingTasksLoading />}>
-          <PendingTasks />
         </Suspense>
       </div>
     </div>

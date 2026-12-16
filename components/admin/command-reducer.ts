@@ -1,5 +1,5 @@
-type DialogState = "photo" | "task" | "bookings" | "project" | "command" | "";
-type PageState = "projects" | "home" | "bookings" | "tasks";
+type DialogState = "bookings" | "command" | "";
+type PageState = "home" | "bookings";
 
 type State = {
   page: PageState;
@@ -14,7 +14,7 @@ export const initialState: State = {
 };
 export type Actions =
   | { type: "dialog"; payload: DialogState }
-  | { type: "page"; payload: "home" | "projects" | "bookings" | "tasks" }
+  | { type: "page"; payload: PageState }
   | { type: "search"; payload: string };
 
 export function reducer(state: typeof initialState, action: Actions): typeof initialState {
