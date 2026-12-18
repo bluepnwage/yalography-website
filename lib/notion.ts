@@ -14,7 +14,7 @@ type NotionErrorLog = {
 
 export async function logError({ title, apiURL, statusCode, description, stackTrace }: NotionErrorLog) {
   const page = await notion.pages.create({
-    parent: { database_id, type: "database_id" },
+    parent: { database_id },
 
     //This is the properties of a page
     properties: {
@@ -28,7 +28,7 @@ export async function logError({ title, apiURL, statusCode, description, stackTr
       parent: { type: "page_id", page_id: page.id },
       rich_text: [
         {
-          mention: { user: { type: "person", id: process.env.NOTION_USER_ID!, person: { email: "" } } },
+          mention: { user: { id: process.env.NOTION_USER_ID! } },
           type: "mention"
         }
       ]

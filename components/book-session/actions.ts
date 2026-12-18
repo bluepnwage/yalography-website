@@ -2,7 +2,7 @@
 import prisma from "@/lib/prisma";
 import { errorActionReturn, successActionReturn } from "@/lib/hooks/action-return";
 import { z } from "zod";
-import resend, { emailSender } from "@/lib/resend";
+import { emailSender, getResend } from "@/lib/resend";
 import { photoshootTypes } from "@/lib/photoshoot";
 import { formatDate } from "@/util/formate-date";
 import { EmailTemplate } from "../email-template";
@@ -38,7 +38,7 @@ export async function createBooking(prevState: any, data: FormData) {
           lastName: data.last_name
         }
       });
-      const { error } = await resend.emails.send({
+      const { error } = await getResend().emails.send({
         from: emailSender,
         to: data.email,
         subject: `${photoshootTypes.get(data.shoot_type as any)?.label} Booking request`,

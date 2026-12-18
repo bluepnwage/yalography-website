@@ -4,15 +4,13 @@ import prisma from "@/lib/prisma";
 import { logError } from "@/lib/notion";
 import { handlePromise } from "@/util/handle-promise";
 import { serverError } from "@/util/serverError";
-import { Resend } from "resend";
+import { getResend } from "@/lib/resend";
 import { EmailTemplate } from "@/components/email-template";
 import { formatDate } from "@/util/formate-date";
 import { photoshootTypes } from "@/lib/photoshoot";
 import { DeleteTemplate } from "@/components/delete-template";
 import { RescheduleTemplate } from "@/components/reschedule-template";
 import { RescheduleApproveTemplate } from "@/components/reschedule-approve-template";
-
-const resend = new Resend(process.env.RESEND_API_KEY!);
 
 const emailRecipient = process.env.EMAIL_RECIPIENT!;
 
@@ -63,7 +61,7 @@ const handler: NextApiHandler<ApiResponse> = async (req, res) => {
           throw new Error("Error creating booking.", { cause: data });
         }
         if (params?.email === "1") {
-          await resend.emails.send({
+          await getResend().emails.send({
             from: emailRecipient,
             subject: `${photoshootTypes.get(data.type as any)?.label} Booking request`,
             to: json.email,
@@ -98,7 +96,7 @@ const handler: NextApiHandler<ApiResponse> = async (req, res) => {
         }
         const query = req.query;
         if (query.reschedule) {
-          await resend.emails.send({
+          await getResend().emails.send({
             from: emailRecipient,
             to: data.email,
             subject: "Booking Rescheduled",
@@ -112,7 +110,7 @@ const handler: NextApiHandler<ApiResponse> = async (req, res) => {
           });
         }
         if (query.reschedule_approve) {
-          await resend.emails.send({
+          await getResend().emails.send({
             from: emailRecipient,
             subject: "Booking Rescheduling Approved",
             to: data.email,
@@ -141,7 +139,7 @@ const handler: NextApiHandler<ApiResponse> = async (req, res) => {
         }
         const params = req.query;
         if (params.send_email) {
-          await resend.emails.send({
+          await getResend().emails.send({
             to: data.email,
             subject: " Booking Cancelled ",
             from: emailRecipient,

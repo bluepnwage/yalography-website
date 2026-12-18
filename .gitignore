@@ -33,8 +33,13 @@ yarn-error.log*
 # local env files
 .env*.local
 .env
+
+# machine-specific compose (e.g. port 3307 when MySQL80 holds 3306)
+docker-compose.override.yml
 # vercel
 .vercel
+
+/generated/prisma
 
 # typescript
 *.tsbuildinfo

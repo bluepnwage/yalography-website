@@ -19,6 +19,9 @@
     "jsx": "react-jsx",
     "incremental": true,
     "paths": {
+      "@prisma/client": [
+        "./generated/prisma"
+      ],
       "*": [
         "./*"
       ],

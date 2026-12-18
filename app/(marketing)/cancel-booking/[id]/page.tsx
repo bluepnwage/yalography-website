@@ -1,12 +1,9 @@
 import prisma from "@/lib/prisma";
 import { Button, TextInput } from "@aomdev/ui";
 import { notFound, redirect } from "next/navigation";
-import { Resend } from "resend";
 import { CancelButton } from "./cancel-button";
 import { CancelBookingTemplate } from "./cancel-email";
-import { emailSender } from "@/lib/resend";
-
-const resend = new Resend(process.env.RESEND_API_KEY!);
+import { emailSender, getResend } from "@/lib/resend";
 
 async function getBooking(id: string) {
   const booking = await prisma.bookings.findUnique({ where: { id } });
@@ -24,7 +21,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     if (data?.toLowerCase() !== "confirm")
       return redirect(`/cancel-booking/${id}?error=You must type confirm to proceed.`);
     await prisma.bookings.delete({ where: { id: booking.id } });
-    await resend.emails.send({
+    await getResend().emails.send({
       from: emailSender,
       subject: `Booking Cancellation`,
       to: booking.email,

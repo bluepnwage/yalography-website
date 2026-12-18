@@ -26,7 +26,7 @@ export function BarChartExample({ months, years }: PropTypes) {
           className="stroke-gray-200"
           width={500}
           height={300}
-          data={yearly ? years : months}
+          data={(yearly ? years : months) as ChartMonthsData}
           margin={{
             top: 20,
             right: 30,

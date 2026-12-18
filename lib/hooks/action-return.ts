@@ -1,8 +1,8 @@
-import { z } from "zod";
+import type { ZodFlattenedError } from "zod";
 
 export type ActionReturn<T> = {
   status: "error" | "success" | null;
-  inputErrors: null | z.typeToFlattenedError<T>["fieldErrors"];
+  inputErrors: null | ZodFlattenedError<T>["fieldErrors"];
   message: string;
   submitId: string;
 };
