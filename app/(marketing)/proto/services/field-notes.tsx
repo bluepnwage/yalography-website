@@ -1,0 +1,1 @@
+export { FIELD_NOTES_SERVICES_DESCRIPTION, FieldNotes } from "@/components/home/field-notes";

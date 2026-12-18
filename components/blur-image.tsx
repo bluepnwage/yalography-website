@@ -13,7 +13,7 @@ export function BlurImage(props: ImageProps) {
       className={cx(
         props.className,
         !isComplete ? "blur-lg grayscale" : "grayscale-0 blur-0",
-        "duration-500 ease-out"
+        "transition-[filter,grayscale] duration-500 ease-out"
       )}
     />
   );

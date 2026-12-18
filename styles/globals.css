@@ -49,6 +49,7 @@
   --radius-lg: calc(var(--radius) + 2px);
   --radius-xl: calc(var(--radius) + 4px);
   --font-sans: var(--font-untitled);
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
   --shadow-xs: var(--uu-shadow-xs);
   --shadow-xs-skeuomorphic: var(--uu-shadow-xs-skeuomorphic);
 }
@@ -144,6 +145,9 @@
   --color-gray-800: #1d262b;
   --color-gray-900: #020917;
 
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
   --animate-shimmer: shimmer 2s linear infinite;
 
   @keyframes shimmer {
@@ -155,7 +159,20 @@
 
 :root {
   transition: all 200ms ease-out;
-  scroll-padding-top: 100px;
+  --site-header-height: calc(4rem + env(safe-area-inset-top, 0px));
+  --site-section-gap: 4rem;
+  --site-section-gap-tight: 3rem;
+  scroll-padding-top: calc(var(--site-header-height) + 12px);
+
+  @media (min-width: 768px) {
+    --site-section-gap: 5rem;
+    --site-section-gap-tight: 4rem;
+  }
+
+  @media (min-width: 1024px) {
+    --site-section-gap: 6rem;
+    --site-section-gap-tight: 4.5rem;
+  }
 }
 
 :root.dark-mode {
@@ -207,9 +224,23 @@ label + textarea {
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
   }
   html {
     @apply font-sans;
+  }
+}
+
+@layer utilities {
+  .site-container {
+    @apply mx-auto w-11/12 max-w-[1500px];
+  }
+
+  .focus-ring-site {
+    @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gray-950 dark:focus-visible:outline-white;
+  }
+
+  .focus-ring-site-compact {
+    @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-950 dark:focus-visible:outline-white;
   }
 }

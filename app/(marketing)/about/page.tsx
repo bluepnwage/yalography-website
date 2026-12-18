@@ -1,7 +1,6 @@
 //Components
 import { Section } from "@/components/shared";
 import { SkillDetail } from "@/components/about";
-import myFont from "@/lib/menlo-font";
 import { Title } from "@aomdev/ui";
 
 //Assets
@@ -22,12 +21,12 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <section className="flex flex-col lg:flex-row w-11/12  md:w-11/12 lg:container justify-between  mx-auto mt-10 lg:mt-20  mb-20 lg:mb-48">
+      <section className="site-container mt-10 mb-20 flex flex-col justify-between lg:mt-20 lg:mb-48 lg:flex-row">
         <div className="basis-1/2 grow">
           <header className="space-y-2 mb-5 text-center lg:text-start">
             <Title
               order={1}
-              className={`text-base ${myFont.className} uppercase text-primary-500 dark:text-primary-400`}
+              className="font-mono text-base uppercase text-primary-500 dark:text-primary-400"
             >
               About us
             </Title>
@@ -76,7 +75,7 @@ export default function AboutPage() {
         margin={false}
         className={`svg-background py-24 border-t border-b border-zinc-200 dark:border-zinc-700`}
       >
-        <div className={"grid-cols-6 lg:grid-cols-2 w-11/12 lg:container lg:gap-36"}>
+        <div className="site-container grid grid-cols-6 gap-5 lg:grid-cols-2 lg:gap-36">
           <SkillDetail
             img={villa}
             title="Capturing"

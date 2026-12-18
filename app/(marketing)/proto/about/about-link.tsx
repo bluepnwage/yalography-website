@@ -1,0 +1,1 @@
+export { AboutMoreLink as AboutLink } from "@/components/home/about-more-link";

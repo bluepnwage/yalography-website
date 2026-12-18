@@ -23,7 +23,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       className={buttonStyles({ variant, size, fullWidth, className })}
       {...props}
     >
-      {loading ? <IconLoader size={16} className="animate-spin" /> : children}
+      {loading ? <IconLoader size={20} className="size-5 animate-spin" /> : children}
     </button>
   );
 });

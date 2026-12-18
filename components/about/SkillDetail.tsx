@@ -1,6 +1,5 @@
 import type { StaticImageData } from 'next/image';
 import { Title } from '@aomdev/ui';
-import myFont from '@/lib/menlo-font';
 import { BlurImage } from '../blur-image';
 import styles from './styles.module.css';
 
@@ -20,7 +19,7 @@ export function SkillDetail({ children, subTitle, title, img }: PropTypes) {
         <header className="mb-5 space-y-2 text-center lg:text-start">
           <Title
             order={2}
-            className={`text-base ${myFont.className} uppercase text-primary-500 dark:text-primary-400`}
+            className="font-mono text-base uppercase text-primary-500 dark:text-primary-400"
           >
             {title}
           </Title>

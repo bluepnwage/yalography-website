@@ -4,6 +4,7 @@ import { Header } from "@/components/Navbar";
 import { Suspense } from "react";
 import { ToastProvider } from "@/components/ToastProvider";
 import { Metadata } from "next";
+import { labelFont } from "@/lib/label-font";
 import { Inter, Familjen_Grotesk } from "next/font/google";
 import { NextThemesProvider } from "@/components/next-themes-provider";
 import { Toaster } from "sonner";
@@ -25,10 +26,10 @@ export default function RootLayout({ children }: PropTypes) {
     <html
       suppressHydrationWarning
       lang="en"
-      className={`dark dark-mode ${inter.variable} ${heading.variable}`}
+      className={`dark dark-mode ${inter.variable} ${heading.variable} ${labelFont.variable}`}
     >
       <head />
-      <body className="dark:bg-neutral-900  text-gray-700 dark:text-gray-100 duration-200 ease-out">
+      <body className="bg-background text-gray-700 dark:text-gray-100 duration-200 ease-out">
         <Suspense fallback={null}>
           <Toaster
             toastOptions={{

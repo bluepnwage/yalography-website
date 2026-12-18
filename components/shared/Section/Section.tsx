@@ -8,7 +8,9 @@ const styles = cva("items-center", {
   variants: {
     margin: {
       true: "mb-20 lg:mb-48",
-      false: "mb-0 lg:mb-0"
+      false: "mb-0 lg:mb-0",
+      page: "mb-[var(--site-section-gap)]",
+      tight: "mb-[var(--site-section-gap-tight)]"
     }
   },
   defaultVariants: {

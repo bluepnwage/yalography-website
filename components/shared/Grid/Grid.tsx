@@ -23,7 +23,7 @@ const styles = cva("grid grid-cols-6 ", {
       ...GAP_STYLES
     },
     fullWidth: {
-      false: "w-11/12",
+      false: "site-container",
       true: "w-full"
     }
   },

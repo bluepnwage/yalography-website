@@ -2,6 +2,7 @@ import { Nav } from "@/components/admin/Nav";
 import "../../styles/globals.css";
 // import { ToastProvider } from "@/components/ToastProvider";
 import { Metadata } from "next";
+import { labelFont } from "@/lib/label-font";
 import { Inter, Familjen_Grotesk } from "next/font/google";
 import { NextThemesProvider } from "@/components/next-themes-provider";
 import { AdminProvider } from "@/components/admin/command-provider";
@@ -20,7 +21,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
     <html
       suppressHydrationWarning
       lang="en"
-      className={`dark dark-mode ${inter.variable} ${heading.variable}`}
+      className={`dark dark-mode ${inter.variable} ${heading.variable} ${labelFont.variable}`}
     >
       <body className="  dark:bg-neutral-900  text-gray-700 dark:text-gray-100 duration-200 ease-out">
         <NextThemesProvider attribute="class">

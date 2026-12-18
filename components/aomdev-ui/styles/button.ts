@@ -1,9 +1,10 @@
 import { cva } from "cva";
 
 export const buttonStyles = cva(
-  `font-medium rounded-md disabled:grayscale appearance-none outline-none flex items-center justify-center
-    disabled:opacity-50 focus-within:ring focus-within:ring-offset-2 ring-0
-    disabled:cursor-not-allowed ring-offset-neutral-50 dark:ring-offset-neutral-900`,
+  `inline-flex h-max items-center justify-center whitespace-nowrap rounded-lg font-semibold disabled:grayscale
+    appearance-none outline-none disabled:opacity-50 focus-within:ring focus-within:ring-offset-2 ring-0
+    disabled:cursor-not-allowed ring-offset-neutral-50 dark:ring-offset-neutral-900
+    [&_svg]:pointer-events-none [&_svg]:shrink-0`,
   {
     variants: {
       variant: {
@@ -17,9 +18,9 @@ export const buttonStyles = cva(
         dark:bg-transparent dark:text-primary-300 dark:ring-primary-300`,
       },
       size: {
-        sm: "h-8 px-2 text-sm",
-        md: "px-4 h-10 text-base",
-        lg: "text-lg px-6 h-12",
+        sm: "gap-1 px-3 py-2 text-sm [&_svg:not([class*='size-'])]:size-5",
+        md: "gap-1 px-3.5 py-2.5 text-sm [&_svg:not([class*='size-'])]:size-5",
+        lg: "gap-1.5 px-4 py-2.5 text-base [&_svg:not([class*='size-'])]:size-5",
       },
       fullWidth: {
         true: "w-full",

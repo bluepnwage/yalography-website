@@ -1,76 +1,106 @@
 "use client";
+
+import { useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { IconMenu, IconX } from "@tabler/icons-react";
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import Link from "next/link";
-import Image from "next/image";
-import logo from "@/public/logo.png";
+import { usePathname } from "next/navigation";
+import { SiteNavLinks } from "./site-nav-links";
+
 export function MobileMenu() {
-  const [menu, setMenu] = useState(false);
-  const toggleMenu = () => {
-    setMenu((prev) => !prev);
-  };
+  const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const pathname = usePathname();
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const menuId = useId();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 768px)");
+    const onChange = () => {
+      if (media.matches) setOpen(false);
+    };
+
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
+  const panel = (
+    <div
+      id={menuId}
+      inert={!open}
+      data-open={open}
+      className="group/menu pointer-events-none invisible fixed inset-x-0 bottom-0 z-20 flex flex-col bg-background pt-10 opacity-0 overscroll-contain transition-[opacity,visibility] duration-[280ms] ease-drawer motion-reduce:transition-opacity md:hidden top-[var(--site-header-height)] pb-[max(2.5rem,env(safe-area-inset-bottom,0px))] data-[open=true]:pointer-events-auto data-[open=true]:visible data-[open=true]:opacity-100"
+    >
+      <nav
+        aria-label="Mobile"
+        className="site-container flex flex-1 flex-col"
+      >
+        <SiteNavLinks
+          variant="menu"
+          onNavigate={() => setOpen(false)}
+        />
+        <p
+          className="mt-auto pt-12 font-mono text-[11px] tracking-[0.18em] text-gray-500 uppercase"
+        >
+          Saint Martin
+        </p>
+      </nav>
+    </div>
+  );
+
   return (
     <>
       <button
-        aria-label={menu ? "Close navigation" : "Open navigation"}
-        className="md:hidden dark:text-gray-300 px-4 py-2"
-        onClick={toggleMenu}
+        ref={buttonRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls={menuId}
+        aria-label={open ? "Close navigation" : "Open navigation"}
+        onClick={() => setOpen((current) => !current)}
+        className="focus-ring-site-compact relative flex size-11 items-center justify-center text-gray-800 touch-manipulation select-none transition-transform duration-150 ease-out [-webkit-touch-callout:none] active:scale-[0.97] md:hidden dark:text-gray-200"
       >
-        {menu ? <IconX /> : <IconMenu />}
-      </button>
-      <AnimatePresence>
-        {menu && (
-          <motion.div
-            key={"modal"}
-            initial={{ x: "-100vw" }}
-            animate={{ x: 0 }}
-            exit={{ x: "-100vw" }}
-            transition={{ duration: 0.2, ease: "easeInOut" }}
-            className="fixed top-0 left-0 bg-white dark:bg-neutral-900 z-[9999]  w-screen h-screen"
-            role={"dialog"}
-            aria-labelledby="navigation"
-          >
-            <div className="flex justify-between items-center mb-4 p-4">
-              <Image
-                src={logo}
-                alt={"Official Yalography logo"}
-                className="h-12 w-12 bg-zinc-900 dark:bg-transparent rounded-md p-1"
-              />
-              <button
-                aria-label="Close modal"
-                className="  block text-black dark:text-gray-300 px-4 py-2"
-                onClick={() => setMenu(false)}
-              >
-                <IconX />
-              </button>
-            </div>
-            <div className="flex flex-col gap-10 items-center">
-              <ul
-                onClick={() => setMenu(false)}
-                className="text-center space-y-4"
-              >
-                <li>
-                  <Link
-                    className="text-yellow-600 dark:text-yellow-500"
-                    href={"/"}
-                  >
-                    Home
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    className="text-yellow-600 dark:text-yellow-500"
-                    href={"/about"}
-                  >
-                    About
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          </motion.div>
+        {open ? (
+          <IconX
+            size={22}
+            stroke={1.5}
+            className="pointer-events-none"
+          />
+        ) : (
+          <IconMenu
+            size={22}
+            stroke={1.5}
+            className="pointer-events-none"
+          />
         )}
-      </AnimatePresence>
+      </button>
+      {mounted ? createPortal(panel, document.body) : null}
     </>
   );
 }

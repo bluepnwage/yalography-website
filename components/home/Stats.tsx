@@ -10,8 +10,8 @@ export function Stats() {
       {statList.map(stat => {
         return (
           <div className="space-y-2 grow basis-1/3 text-center lg:text-start" key={stat.title}>
-            <p className="text-primary-500 dark:text-primary-300 font-heading font-bold text-2xl">
-              {stat.stat}+
+            <p className="font-heading text-2xl font-bold tabular-nums text-primary-500 dark:text-primary-300">
+              {stat.stat.toLocaleString("en-US")}+
             </p>
             <p className="text-lg text-gray-600 dark:text-gray-300">{stat.title}</p>
           </div>
